@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>ハナミミストア ワークショップ予約</title>
+<style>
+  :root{
+    --line:#06C755;          /* LINEグリーン */
+    --line-dark:#04a648;
+    --bg:#f6f7f9;
+    --card:#ffffff;
+    --text:#222;
+    --sub:#7a8290;
+    --border:#e6e9ee;
+    --accent:#ff7a59;
+    --shadow:0 2px 12px rgba(0,0,0,.06);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  body{
+    margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+    background:var(--bg);color:var(--text);line-height:1.6;
+    max-width:480px;margin:0 auto;min-height:100vh;position:relative;
+  }
+  header{
+    background:var(--line);color:#fff;padding:16px 18px;position:sticky;top:0;z-index:20;
+    display:flex;align-items:center;gap:10px;
+  }
+  header .logo{font-size:22px}
+  header h1{font-size:16px;margin:0;font-weight:700;letter-spacing:.02em}
+  header .sub{font-size:11px;opacity:.85;margin-top:1px}
+
+  /* ステップインジケーター */
+  .steps{display:flex;justify-content:space-between;padding:14px 18px 6px;gap:6px;background:var(--card);border-bottom:1px solid var(--border)}
+  .steps .st{flex:1;text-align:center;font-size:11px;color:var(--sub)}
+  .steps .dot{width:26px;height:26px;border-radius:50%;background:#e9edf2;color:var(--sub);
+    display:flex;align-items:center;justify-content:center;margin:0 auto 4px;font-weight:700;font-size:12px;transition:.2s}
+  .steps .st.active .dot{background:var(--line);color:#fff}
+  .steps .st.done .dot{background:var(--line-dark);color:#fff}
+
+  main{padding:16px 16px 120px}
+  .screen{display:none;animation:fade .25s ease}
+  .screen.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  h2.section{font-size:15px;margin:4px 0 14px;display:flex;align-items:center;gap:7px}
+  h2.section .num{background:var(--line);color:#fff;width:22px;height:22px;border-radius:50%;
+    display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+  .lead{font-size:13px;color:var(--sub);margin:-6px 0 14px}
+
+  /* 日程カード */
+  .ev-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:14px;
+    margin-bottom:13px;box-shadow:var(--shadow);display:flex;gap:14px;align-items:center;cursor:pointer;transition:.15s}
+  .ev-card:active{transform:scale(.99)}
+  .ev-date{flex-shrink:0;width:64px;text-align:center;background:#f0f7f2;border-radius:12px;padding:8px 0;color:var(--line-dark)}
+  .ev-date .m{font-size:12px;font-weight:700}
+  .ev-date .d{font-size:28px;font-weight:800;line-height:1.1}
+  .ev-date .w{font-size:11px}
+  .ev-date.sat{background:#eef4fd;color:#3d6fc0}
+  .ev-date.sun{background:#fdeeee;color:#c85050}
+  .ev-body{flex:1;min-width:0}
+  .ev-title{font-weight:700;font-size:15px;margin-bottom:3px}
+  .ev-list{font-size:12px;color:var(--sub);line-height:1.5}
+  .ev-seat{display:inline-block;font-size:11px;margin-top:6px;padding:2px 9px;border-radius:20px;background:#f0f7f2;color:var(--line-dark);font-weight:700}
+  .ev-seat.few{background:#fff3e8;color:#d9822b}
+  .ev-seat.full{background:#f4f5f7;color:#999}
+  .ev-arrow{color:#c4cad2;font-size:22px;flex-shrink:0}
+
+  /* セッション(枠)カード */
+  .ses-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;
+    margin-bottom:12px;box-shadow:var(--shadow);display:flex;gap:13px;align-items:center;cursor:pointer;transition:.15s;position:relative}
+  .ses-card:active{transform:scale(.99)}
+  .ses-card.sel{border-color:var(--line);box-shadow:0 0 0 2px var(--line) inset}
+  .ses-card.full{opacity:.5;cursor:not-allowed}
+  .ses-emoji{font-size:30px;width:52px;height:52px;background:#f0f7f2;border-radius:12px;
+    display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .ses-body{flex:1;min-width:0}
+  .ses-name{font-weight:700;font-size:15px}
+  .ses-meta{font-size:12px;color:var(--sub);margin-top:2px}
+  .ses-right{text-align:right;flex-shrink:0}
+  .ses-time{font-weight:800;font-size:17px}
+  .ses-seat{font-size:11px;color:var(--line-dark);margin-top:2px;font-weight:700}
+  .ses-seat.few{color:#d9822b}
+  .ses-seat.full{color:#c05}
+  .ses-check{position:absolute;top:10px;right:12px;color:var(--line);font-size:18px;opacity:0;transition:.15s}
+  .ses-card.sel .ses-check{opacity:1}
+
+  /* フォーム */
+  .field{margin-bottom:14px}
+  .field label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+  .field label .req{color:#e05a5a;font-size:11px;margin-left:4px}
+  .field input,.field textarea{
+    width:100%;padding:12px;border:1px solid var(--border);border-radius:10px;font-size:15px;
+    background:#fff;font-family:inherit}
+  .field input:focus,.field textarea:focus{outline:none;border-color:var(--line)}
+  .stepper{display:flex;align-items:center;border:1px solid var(--border);border-radius:10px;overflow:hidden;width:150px}
+  .stepper button{width:44px;height:46px;border:none;background:#f0f2f5;font-size:20px;cursor:pointer;color:#444}
+  .stepper input{border:none;text-align:center;width:60px;border-radius:0;font-weight:700}
+
+  /* 確認 */
+  .summary{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+  .summary .row{display:flex;padding:13px 15px;border-bottom:1px solid var(--border);font-size:14px}
+  .summary .row:last-child{border-bottom:none}
+  .summary .row .k{width:92px;color:var(--sub);flex-shrink:0}
+  .summary .row .v{font-weight:600}
+  .summary .row.total .v{color:var(--accent);font-size:17px}
+
+  /* 完了 */
+  .done{text-align:center;padding:40px 20px}
+  .done .circle{width:88px;height:88px;border-radius:50%;background:var(--line);color:#fff;font-size:46px;
+    display:flex;align-items:center;justify-content:center;margin:0 auto 20px;animation:pop .4s ease}
+  @keyframes pop{0%{transform:scale(.5);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1)}}
+  .done h2{font-size:20px;margin:0 0 8px}
+  .done p{color:var(--sub);font-size:14px;margin:0 0 6px}
+  .done .code{display:inline-block;background:#f0f7f2;color:var(--line-dark);font-weight:700;
+    padding:8px 18px;border-radius:10px;margin-top:14px;letter-spacing:.05em}
+
+  /* フッターボタン */
+  .footbar{position:fixed;bottom:0;left:0;right:0;max-width:480px;margin:0 auto;padding:12px 16px calc(12px + env(safe-area-inset-bottom));
+    background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-top:1px solid var(--border);display:flex;gap:10px;z-index:30}
+  .btn{flex:1;padding:15px;border:none;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;transition:.15s}
+  .btn:active{transform:scale(.98)}
+  .btn.primary{background:var(--line);color:#fff}
+  .btn.primary:disabled{background:#cdd3da;color:#fff}
+  .btn.ghost{background:#f0f2f5;color:#444;flex:0 0 96px}
+  .selbar{font-size:13px;color:var(--sub);padding:0 2px 12px}
+  .selbar b{color:var(--text)}
+</style>
+</head>
+<body>
+<header>
+  <span class="logo">🌸</span>
+  <div>
+    <h1>ハナミミストア</h1>
+    <div class="sub">ワークショップご予約</div>
+  </div>
+</header>
+
+<div class="steps" id="steps">
+  <div class="st" data-step="0"><div class="dot">1</div>日程</div>
+  <div class="st" data-step="1"><div class="dot">2</div>内容</div>
+  <div class="st" data-step="2"><div class="dot">3</div>お客様</div>
+  <div class="st" data-step="3"><div class="dot">4</div>確認</div>
+</div>
+
+<main>
+  <!-- STEP 1 日程 -->
+  <section class="screen" id="s0">
+    <h2 class="section"><span class="num">1</span>ご希望の日程を選ぶ</h2>
+    <p class="lead">開催日をお選びください。</p>
+    <div id="evList"></div>
+  </section>
+
+  <!-- STEP 2 内容(枠) -->
+  <section class="screen" id="s1">
+    <h2 class="section"><span class="num">2</span>ワークショップを選ぶ</h2>
+    <div class="selbar" id="evLabel"></div>
+    <div id="sesList"></div>
+  </section>
+
+  <!-- STEP 3 お客様情報 -->
+  <section class="screen" id="s2">
+    <h2 class="section"><span class="num">3</span>お客様情報</h2>
+    <div class="field">
+      <label>お名前<span class="req">必須</span></label>
+      <input id="fName" type="text" placeholder="例）花見 花子" />
+    </div>
+    <div class="field">
+      <label>参加人数<span class="req">必須</span></label>
+      <div class="stepper">
+        <button type="button" onclick="chgCount(-1)">−</button>
+        <input id="fCount" type="text" value="1" readonly />
+        <button type="button" onclick="chgCount(1)">＋</button>
+      </div>
+    </div>
+    <div class="field">
+      <label>電話番号<span class="req">必須</span></label>
+      <input id="fTel" type="tel" placeholder="09012345678" />
+    </div>
+    <div class="field">
+      <label>ご要望・ご質問（任意）</label>
+      <textarea id="fNote" rows="3" placeholder="アレルギー、お子様連れ など"></textarea>
+    </div>
+  </section>
+
+  <!-- STEP 4 確認 -->
+  <section class="screen" id="s3">
+    <h2 class="section"><span class="num">4</span>ご予約内容の確認</h2>
+    <div class="summary" id="summary"></div>
+  </section>
+
+  <!-- 完了 -->
+  <section class="screen" id="s4">
+    <div class="done">
+      <div class="circle">✓</div>
+      <h2>ご予約完了しました</h2>
+      <p>確認メッセージをLINEでお送りしました。</p>
+      <p>当日お会いできるのを楽しみにしております🌸</p>
+      <div class="code" id="resCode"></div>
+    </div>
+  </section>
+</main>
+
+<div class="footbar" id="footbar">
+  <button class="btn ghost" id="backBtn" onclick="go(-1)">戻る</button>
+  <button class="btn primary" id="nextBtn" onclick="go(1)">次へ</button>
+</div>
+
+<script>
+/* ============================================================
+   ハナミミストア LINE予約アプリ（日程から選ぶ動線）
+   ── データはこの上部だけ書き換えれば運用できます ──
+   ============================================================ */
+
+// ▼ ワークショップの内容（料金・所要時間） ここを編集
+const WORKSHOPS = {
+  herbarium: { emoji:'🌿', name:'ハーバリウム作り',     duration:'約90分',  price:3500 },
+  flower:    { emoji:'💐', name:'フラワーアレンジ',     duration:'約120分', price:4800 },
+  candle:    { emoji:'🕯️', name:'ボタニカルキャンドル', duration:'約90分',  price:3800 },
+  wreath:    { emoji:'🎍', name:'季節のリース作り',     duration:'約120分', price:5200 },
+};
+
+// ▼ 開催日程（次回の開催日と、その日の枠） ここを編集
+//   date: 'YYYY-MM-DD' / sessions: その日に開催するワークショップと時間・定員
+const EVENTS = [
+  { date:'2026-08-02', sessions:[
+    { id:'0802a', ws:'herbarium', time:'10:30', capacity:6 },
+    { id:'0802b', ws:'flower',    time:'13:30', capacity:6 },
+  ]},
+  { date:'2026-08-23', sessions:[
+    { id:'0823a', ws:'candle',    time:'10:30', capacity:6 },
+    { id:'0823b', ws:'wreath',    time:'13:30', capacity:4 },
+  ]},
+];
+
+// ▼ 予約済み席数(デモ用) : 実運用ではGAS/サーバーから取得
+//   キー = セッションid, 値 = 予約済み人数
+const bookedDemo = { '0802b': 4 };   // 例）8/2 フラワーアレンジは残2
+
+/* ============================================================ */
+const state = { step:0, ev:null, ses:null, count:1 };
+
+const screens = [...document.querySelectorAll('.screen')];
+const stepEls = [...document.querySelectorAll('.steps .st')];
+
+function jpDate(str){const d=new Date(str+'T00:00:00');const w=['日','月','火','水','木','金','土'];return `${d.getMonth()+1}月${d.getDate()}日(${w[d.getDay()]})`;}
+function dayClass(str){const g=new Date(str+'T00:00:00').getDay();return g===0?'sun':g===6?'sat':'';}
+function yen(n){return '¥'+n.toLocaleString();}
+function seatsLeft(s){return s.capacity-(bookedDemo[s.id]||0);}
+
+/* ---------- STEP1 日程カード ---------- */
+function renderEvents(){
+  document.getElementById('evList').innerHTML = EVENTS.map((ev,i)=>{
+    const d=new Date(ev.date+'T00:00:00');
+    const w=['日','月','火','水','木','金','土'][d.getDay()];
+    const list=ev.sessions.map(s=>`${WORKSHOPS[s.ws].emoji} ${WORKSHOPS[s.ws].name} ${s.time}`).join('<br>');
+    const left=ev.sessions.reduce((a,s)=>a+Math.max(0,seatsLeft(s)),0);
+    const seat = left<=0 ? `<span class="ev-seat full">満席</span>`
+               : left<=3 ? `<span class="ev-seat few">残りわずか</span>`
+               : `<span class="ev-seat">空きあり</span>`;
+    return `<div class="ev-card" onclick="pickEvent(${i})">
+        <div class="ev-date ${dayClass(ev.date)}">
+          <div class="m">${d.getMonth()+1}月</div>
+          <div class="d">${d.getDate()}</div>
+          <div class="w">(${w})</div>
+        </div>
+        <div class="ev-body">
+          <div class="ev-title">${ev.sessions.length}つのワークショップ</div>
+          <div class="ev-list">${list}</div>
+          ${seat}
+        </div>
+        <span class="ev-arrow">›</span>
+      </div>`;
+  }).join('');
+}
+function pickEvent(i){ state.ev=i; state.ses=null; show(1); }
+
+/* ---------- STEP2 セッション(枠)カード ---------- */
+function renderSessions(){
+  const ev=EVENTS[state.ev];
+  document.getElementById('evLabel').innerHTML = `📅 <b>${jpDate(ev.date)}</b> の開催内容`;
+  document.getElementById('sesList').innerHTML = ev.sessions.map(s=>{
+    const w=WORKSHOPS[s.ws];
+    const left=seatsLeft(s);
+    const full=left<=0;
+    const seatCls = full?'full':left<=3?'few':'';
+    const seatTxt = full?'満席':`残り ${left} 席`;
+    return `<div class="ses-card ${state.ses===s.id?'sel':''} ${full?'full':''}" ${full?'':`onclick="pickSession('${s.id}')"`}>
+        <div class="ses-emoji">${w.emoji}</div>
+        <div class="ses-body">
+          <div class="ses-name">${w.name}</div>
+          <div class="ses-meta">⏱ ${w.duration} ・ ${yen(w.price)}</div>
+        </div>
+        <div class="ses-right">
+          <div class="ses-time">${s.time}〜</div>
+          <div class="ses-seat ${seatCls}">${seatTxt}</div>
+        </div>
+        <div class="ses-check">✓</div>
+      </div>`;
+  }).join('');
+}
+function pickSession(id){ state.ses=id; renderSessions(); updateFoot(); }
+
+/* ---------- 現在の選択を取得 ---------- */
+function current(){
+  const ev=EVENTS[state.ev];
+  const ses=ev.sessions.find(s=>s.id===state.ses);
+  return { ev, ses, ws:WORKSHOPS[ses.ws] };
+}
+
+/* ---------- STEP3 人数 ---------- */
+function chgCount(n){
+  state.count=Math.max(1,Math.min(8,state.count+n));
+  document.getElementById('fCount').value=state.count;
+}
+
+/* ---------- STEP4 確認 ---------- */
+function renderSummary(){
+  const {ev,ses,ws}=current();
+  const total=ws.price*state.count;
+  const note=document.getElementById('fNote').value.trim();
+  document.getElementById('summary').innerHTML=`
+    <div class="row"><div class="k">日程</div><div class="v">${jpDate(ev.date)} ${ses.time}〜</div></div>
+    <div class="row"><div class="k">教室</div><div class="v">${ws.emoji} ${ws.name}</div></div>
+    <div class="row"><div class="k">お名前</div><div class="v">${esc(document.getElementById('fName').value)} 様</div></div>
+    <div class="row"><div class="k">人数</div><div class="v">${state.count} 名</div></div>
+    <div class="row"><div class="k">電話番号</div><div class="v">${esc(document.getElementById('fTel').value)}</div></div>
+    ${note?`<div class="row"><div class="k">ご要望</div><div class="v">${esc(note)}</div></div>`:''}
+    <div class="row total"><div class="k">お支払い</div><div class="v">${yen(total)}（${yen(ws.price)}×${state.count}）</div></div>`;
+}
+function esc(s){return (s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+
+/* ---------- 画面遷移制御 ---------- */
+function show(step){
+  state.step=step;
+  screens.forEach((s,i)=>s.classList.toggle('active',i===step));
+  stepEls.forEach((el,i)=>{
+    el.classList.toggle('active',i===step);
+    el.classList.toggle('done',i<step);
+  });
+  document.getElementById('steps').style.display = step>=4?'none':'flex';
+  window.scrollTo(0,0);
+  if(step===1) renderSessions();
+  if(step===3) renderSummary();
+  updateFoot();
+}
+
+function canProceed(){
+  switch(state.step){
+    case 0: return state.ev!==null;
+    case 1: return !!state.ses;
+    case 2: return document.getElementById('fName').value.trim() && /\d{9,}/.test(document.getElementById('fTel').value.replace(/[^\d]/g,''));
+    default: return true;
+  }
+}
+function updateFoot(){
+  const back=document.getElementById('backBtn');
+  const next=document.getElementById('nextBtn');
+  const foot=document.getElementById('footbar');
+  if(state.step>=4){ foot.style.display='none'; return; }
+  foot.style.display='flex';
+  back.style.visibility = state.step===0?'hidden':'visible';
+  next.disabled=!canProceed();
+  next.textContent = state.step===3 ? 'この内容で予約する' : '次へ';
+}
+function go(dir){
+  if(dir>0){
+    if(!canProceed()) return;
+    if(state.step===3){ submit(); return; }
+    show(state.step+1);
+  }else{
+    show(Math.max(0,state.step-1));
+  }
+}
+
+/* ---------- 予約送信 ---------- */
+async function submit(){
+  const {ev,ses,ws}=current();
+  const payload={
+    workshop:ws.name, workshopId:ses.ws, sessionId:ses.id, price:ws.price,
+    date:ev.date, time:ses.time, count:state.count,
+    total:ws.price*state.count,
+    name:document.getElementById('fName').value.trim(),
+    tel:document.getElementById('fTel').value.trim(),
+    note:document.getElementById('fNote').value.trim(),
+    lineUserId: (window.liffProfile&&liffProfile.userId)||null,
+    createdAt:new Date().toISOString(),
+  };
+
+  const btn=document.getElementById('nextBtn');
+  btn.disabled=true; btn.textContent='送信中…';
+
+  try{
+    // ▼ 本番: GAS/サーバーのURLを設定すると予約が保存＆LINE配信されます
+    const API_URL = window.RESERVE_API_URL || '';
+    if(API_URL){
+      await fetch(API_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+    }else{
+      // デモ: ローカル保存
+      const all=JSON.parse(localStorage.getItem('hanamimi_res')||'[]');
+      all.push(payload); localStorage.setItem('hanamimi_res',JSON.stringify(all));
+      await new Promise(r=>setTimeout(r,600));
+    }
+    // LINEアプリ内(LIFF)なら確認メッセージを送ってトークに戻す
+    if(window.liff && liff.isInClient && liff.isInClient()){
+      try{
+        await liff.sendMessages([{type:'text',text:
+          `【ご予約ありがとうございます】\n${payload.workshop}\n${jpDate(payload.date)} ${payload.time}〜\n${payload.name}様 ${payload.count}名\n合計 ${yen(payload.total)}`}]);
+      }catch(e){}
+    }
+    document.getElementById('resCode').textContent='予約番号：'+genCode();
+    show(4);
+  }catch(err){
+    alert('送信に失敗しました。通信環境をご確認のうえ、もう一度お試しください。');
+    btn.disabled=false; btn.textContent='この内容で予約する';
+  }
+}
+function genCode(){return 'HM'+Date.now().toString(36).toUpperCase().slice(-6);}
+
+/* ---------- LIFF初期化（LINE内で開いたとき） ---------- */
+async function initLiff(){
+  // ▼ LINE Developersで発行したLIFF IDを入れてください
+  const LIFF_ID = window.LIFF_ID || '';
+  if(!LIFF_ID || !window.liff) return;   // ブラウザ単体でも動くようにフォールバック
+  try{
+    await liff.init({liffId:LIFF_ID});
+    if(liff.isLoggedIn()){
+      window.liffProfile = await liff.getProfile();
+      const n=document.getElementById('fName');
+      if(!n.value) n.value=liffProfile.displayName||'';
+    }
+  }catch(e){ console.warn('LIFF init skipped',e); }
+}
+
+/* ---------- 起動 ---------- */
+renderEvents();
+show(0);
+initLiff();
+</script>
+</body>
+</html>
