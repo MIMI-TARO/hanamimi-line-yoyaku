@@ -2,440 +2,461 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>ハナミミストア ワークショップ予約</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ハナミミストア | レジンチャームのハンドメイドショップ</title>
+<meta name="description" content="ハナミミストアは押し花やお花を閉じ込めたレジンチャームのハンドメイドショップです。作品紹介・オンライン注文・出店情報・ワークショップのご予約はこちらから。" />
+<meta property="og:title" content="ハナミミストア | レジンチャームのハンドメイドショップ" />
+<meta property="og:description" content="お花を閉じ込めたレジンチャームの作品紹介・ご注文・出店情報・ワークショップ予約" />
+<meta property="og:type" content="website" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet" />
 <style>
   :root{
-    --line:#06C755;          /* LINEグリーン */
-    --line-dark:#04a648;
-    --bg:#f6f7f9;
-    --card:#ffffff;
-    --text:#222;
-    --sub:#7a8290;
-    --border:#e6e9ee;
-    --accent:#ff7a59;
-    --shadow:0 2px 12px rgba(0,0,0,.06);
+    --pink:#f4a7b9;
+    --pink-deep:#e0798f;
+    --pink-pale:#fdf1f4;
+    --cream:#fffaf5;
+    --mint:#bfe3d0;
+    --lav:#d9d0ee;
+    --gold:#c9a86a;
+    --line:#06C755;
+    --insta1:#f58529; --insta2:#dd2a7b; --insta3:#8134af;
+    --text:#4a3b3f;
+    --sub:#9a8a8e;
+    --border:#f0e3e7;
+    --shadow:0 4px 20px rgba(224,121,143,.10);
+    --radius:20px;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html{scroll-behavior:smooth;}
   body{
-    margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
-    background:var(--bg);color:var(--text);line-height:1.6;
-    max-width:480px;margin:0 auto;min-height:100vh;position:relative;
+    margin:0;
+    font-family:"Zen Maru Gothic",-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+    background:var(--cream);color:var(--text);line-height:1.8;
   }
+  img{max-width:100%;}
+  a{color:var(--pink-deep);}
+
+  /* ---------- ヘッダー ---------- */
   header{
-    background:var(--line);color:#fff;padding:16px 18px;position:sticky;top:0;z-index:20;
-    display:flex;align-items:center;gap:10px;
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,250,245,.9);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
   }
-  header .logo{font-size:22px}
-  header h1{font-size:16px;margin:0;font-weight:700;letter-spacing:.02em}
-  header .sub{font-size:11px;opacity:.85;margin-top:1px}
+  .hd-inner{max-width:1000px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:12px;}
+  .hd-logo{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--text);}
+  .hd-logo .mark{
+    width:38px;height:38px;border-radius:50%;
+    background:radial-gradient(circle at 30% 30%, #fff 0%, var(--pink-pale) 35%, var(--pink) 100%);
+    display:flex;align-items:center;justify-content:center;font-size:20px;
+    box-shadow:inset 0 0 8px rgba(255,255,255,.8), 0 2px 6px rgba(224,121,143,.3);
+  }
+  .hd-logo .name{font-weight:900;font-size:17px;letter-spacing:.04em;}
+  nav{margin-left:auto;display:flex;gap:2px;}
+  nav a{
+    text-decoration:none;color:var(--text);font-size:13px;font-weight:700;
+    padding:8px 12px;border-radius:20px;transition:.2s;white-space:nowrap;
+  }
+  nav a:hover{background:var(--pink-pale);color:var(--pink-deep);}
+  @media(max-width:720px){
+    .hd-inner{flex-wrap:wrap;padding:10px 14px;}
+    nav{margin-left:0;width:100%;overflow-x:auto;padding-bottom:2px;}
+    nav a{font-size:12px;padding:6px 10px;}
+  }
 
-  /* ステップインジケーター */
-  .steps{display:flex;justify-content:space-between;padding:14px 18px 6px;gap:6px;background:var(--card);border-bottom:1px solid var(--border)}
-  .steps .st{flex:1;text-align:center;font-size:11px;color:var(--sub)}
-  .steps .dot{width:26px;height:26px;border-radius:50%;background:#e9edf2;color:var(--sub);
-    display:flex;align-items:center;justify-content:center;margin:0 auto 4px;font-weight:700;font-size:12px;transition:.2s}
-  .steps .st.active .dot{background:var(--line);color:#fff}
-  .steps .st.done .dot{background:var(--line-dark);color:#fff}
+  /* ---------- ヒーロー ---------- */
+  .hero{
+    position:relative;overflow:hidden;text-align:center;
+    padding:72px 20px 84px;
+    background:linear-gradient(160deg, var(--pink-pale) 0%, #fff 45%, #f2f8f4 100%);
+  }
+  .hero .bubbles span{
+    position:absolute;border-radius:50%;
+    background:radial-gradient(circle at 30% 30%, rgba(255,255,255,.95), rgba(244,167,185,.35));
+    box-shadow:inset 0 0 12px rgba(255,255,255,.9), 0 4px 14px rgba(224,121,143,.15);
+    animation:float 7s ease-in-out infinite;
+  }
+  .hero .bubbles span:nth-child(1){width:90px;height:90px;top:12%;left:6%;}
+  .hero .bubbles span:nth-child(2){width:52px;height:52px;top:60%;left:12%;animation-delay:1.5s;background:radial-gradient(circle at 30% 30%, rgba(255,255,255,.95), rgba(191,227,208,.5));}
+  .hero .bubbles span:nth-child(3){width:70px;height:70px;top:18%;right:8%;animation-delay:.8s;background:radial-gradient(circle at 30% 30%, rgba(255,255,255,.95), rgba(217,208,238,.55));}
+  .hero .bubbles span:nth-child(4){width:44px;height:44px;bottom:14%;right:14%;animation-delay:2.2s;}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+  .hero-mark{font-size:52px;line-height:1;margin-bottom:8px;position:relative;}
+  .hero h1{
+    font-size:clamp(30px,6vw,44px);font-weight:900;margin:0 0 6px;letter-spacing:.08em;position:relative;
+  }
+  .hero .roman{font-size:12px;letter-spacing:.35em;color:var(--gold);font-weight:700;margin-bottom:18px;position:relative;}
+  .hero p.copy{font-size:clamp(14px,2.5vw,16px);color:var(--sub);margin:0 auto 30px;max-width:540px;position:relative;}
+  .hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;position:relative;}
 
-  main{padding:16px 16px 120px}
-  .screen{display:none;animation:fade .25s ease}
-  .screen.active{display:block}
-  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  /* ---------- 汎用ボタン ---------- */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:14px 26px;border-radius:32px;font-size:15px;font-weight:700;
+    text-decoration:none;transition:.2s;border:none;cursor:pointer;font-family:inherit;
+    box-shadow:0 4px 14px rgba(0,0,0,.10);
+  }
+  .btn:active{transform:scale(.97);}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.14);}
+  .btn.line{background:var(--line);color:#fff;}
+  .btn.pink{background:var(--pink-deep);color:#fff;}
+  .btn.insta{background:linear-gradient(45deg,var(--insta1),var(--insta2) 55%,var(--insta3));color:#fff;}
+  .btn.ghost{background:#fff;color:var(--pink-deep);border:2px solid var(--pink);box-shadow:none;}
+  .btn.sm{padding:10px 18px;font-size:13px;}
 
-  h2.section{font-size:15px;margin:4px 0 14px;display:flex;align-items:center;gap:7px}
-  h2.section .num{background:var(--line);color:#fff;width:22px;height:22px;border-radius:50%;
-    display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
-  .lead{font-size:13px;color:var(--sub);margin:-6px 0 14px}
+  /* ---------- セクション ---------- */
+  section{padding:64px 20px;}
+  .inner{max-width:1000px;margin:0 auto;}
+  .sec-head{text-align:center;margin-bottom:36px;}
+  .sec-head .en{font-size:11px;letter-spacing:.3em;color:var(--gold);font-weight:700;text-transform:uppercase;}
+  .sec-head h2{font-size:clamp(22px,4vw,28px);font-weight:900;margin:4px 0 10px;letter-spacing:.06em;}
+  .sec-head .deco{width:56px;height:4px;border-radius:2px;margin:0 auto;
+    background:linear-gradient(90deg,var(--pink),var(--mint),var(--lav));}
+  .sec-head p{color:var(--sub);font-size:14px;margin:14px auto 0;max-width:560px;}
 
-  /* 日程カード */
-  .ev-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:14px;
-    margin-bottom:13px;box-shadow:var(--shadow);display:flex;gap:14px;align-items:center;cursor:pointer;transition:.15s}
-  .ev-card:active{transform:scale(.99)}
-  .ev-date{flex-shrink:0;width:64px;text-align:center;background:#f0f7f2;border-radius:12px;padding:8px 0;color:var(--line-dark)}
-  .ev-date .m{font-size:12px;font-weight:700}
-  .ev-date .d{font-size:28px;font-weight:800;line-height:1.1}
-  .ev-date .w{font-size:11px}
-  .ev-date.sat{background:#eef4fd;color:#3d6fc0}
-  .ev-date.sun{background:#fdeeee;color:#c85050}
-  .ev-body{flex:1;min-width:0}
-  .ev-title{font-weight:700;font-size:15px;margin-bottom:3px}
-  .ev-list{font-size:12px;color:var(--sub);line-height:1.5}
-  .ev-seat{display:inline-block;font-size:11px;margin-top:6px;padding:2px 9px;border-radius:20px;background:#f0f7f2;color:var(--line-dark);font-weight:700}
-  .ev-seat.few{background:#fff3e8;color:#d9822b}
-  .ev-seat.full{background:#f4f5f7;color:#999}
-  .ev-arrow{color:#c4cad2;font-size:22px;flex-shrink:0}
+  /* ---------- 作品紹介 ---------- */
+  #works{background:#fff;}
+  .works-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px;}
+  .work{
+    background:var(--cream);border:1px solid var(--border);border-radius:var(--radius);
+    overflow:hidden;box-shadow:var(--shadow);transition:.25s;
+  }
+  .work:hover{transform:translateY(-4px);box-shadow:0 10px 28px rgba(224,121,143,.18);}
+  .work-visual{
+    height:160px;display:flex;align-items:center;justify-content:center;font-size:56px;position:relative;
+  }
+  .work-visual::after{
+    content:"";position:absolute;inset:12px;border-radius:16px;
+    background:linear-gradient(120deg, rgba(255,255,255,.55) 0%, rgba(255,255,255,0) 40%);
+    pointer-events:none;
+  }
+  .work-body{padding:16px 18px 20px;}
+  .work-body h3{margin:0 0 4px;font-size:16px;font-weight:700;}
+  .work-body p{margin:0;font-size:13px;color:var(--sub);}
+  .works-note{text-align:center;margin-top:34px;}
 
-  /* セッション(枠)カード */
-  .ses-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;
-    margin-bottom:12px;box-shadow:var(--shadow);display:flex;gap:13px;align-items:center;cursor:pointer;transition:.15s;position:relative}
-  .ses-card:active{transform:scale(.99)}
-  .ses-card.sel{border-color:var(--line);box-shadow:0 0 0 2px var(--line) inset}
-  .ses-card.full{opacity:.5;cursor:not-allowed}
-  .ses-emoji{font-size:30px;width:52px;height:52px;background:#f0f7f2;border-radius:12px;
-    display:flex;align-items:center;justify-content:center;flex-shrink:0}
-  .ses-body{flex:1;min-width:0}
-  .ses-name{font-weight:700;font-size:15px}
-  .ses-meta{font-size:12px;color:var(--sub);margin-top:2px}
-  .ses-right{text-align:right;flex-shrink:0}
-  .ses-time{font-weight:800;font-size:17px}
-  .ses-seat{font-size:11px;color:var(--line-dark);margin-top:2px;font-weight:700}
-  .ses-seat.few{color:#d9822b}
-  .ses-seat.full{color:#c05}
-  .ses-check{position:absolute;top:10px;right:12px;color:var(--line);font-size:18px;opacity:0;transition:.15s}
-  .ses-card.sel .ses-check{opacity:1}
+  /* ---------- ネット販売 ---------- */
+  #shop{background:linear-gradient(180deg,var(--pink-pale),#fff);}
+  .shop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px;}
+  .item{
+    background:#fff;border:1px solid var(--border);border-radius:var(--radius);
+    overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;
+  }
+  .item-visual{height:150px;display:flex;align-items:center;justify-content:center;font-size:52px;position:relative;}
+  .item-visual::after{content:"";position:absolute;inset:10px;border-radius:14px;
+    background:linear-gradient(120deg, rgba(255,255,255,.5) 0%, rgba(255,255,255,0) 45%);pointer-events:none;}
+  .item-body{padding:16px 18px 18px;flex:1;display:flex;flex-direction:column;}
+  .item-no{font-size:11px;color:var(--gold);font-weight:700;letter-spacing:.1em;}
+  .item-body h3{margin:2px 0 4px;font-size:16px;font-weight:700;}
+  .item-body .desc{font-size:13px;color:var(--sub);margin:0 0 10px;flex:1;}
+  .item-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+  .price{font-size:18px;font-weight:900;color:var(--pink-deep);}
+  .price small{font-size:11px;color:var(--sub);font-weight:400;}
+  .stock{font-size:11px;font-weight:700;padding:3px 10px;border-radius:14px;background:#eef7f1;color:#3d9b6a;}
+  .stock.soldout{background:#f4f4f4;color:#aaa;}
+  .item .btn{margin-top:12px;width:100%;}
+  .item.soldout-item .btn{background:#ddd;color:#999;pointer-events:none;box-shadow:none;}
+  .howto{
+    margin-top:38px;background:#fff;border:1px solid var(--border);border-radius:var(--radius);
+    padding:26px 26px 22px;box-shadow:var(--shadow);
+  }
+  .howto h3{margin:0 0 14px;font-size:16px;display:flex;align-items:center;gap:8px;}
+  .howto ol{margin:0;padding-left:0;list-style:none;counter-reset:step;}
+  .howto ol li{
+    counter-increment:step;position:relative;padding:6px 0 6px 42px;font-size:14px;
+  }
+  .howto ol li::before{
+    content:counter(step);position:absolute;left:0;top:8px;
+    width:28px;height:28px;border-radius:50%;background:var(--pink);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;
+  }
+  .howto .note{font-size:12px;color:var(--sub);margin:12px 0 0;}
 
-  /* フォーム */
-  .field{margin-bottom:14px}
-  .field label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
-  .field label .req{color:#e05a5a;font-size:11px;margin-left:4px}
-  .field input,.field textarea{
-    width:100%;padding:12px;border:1px solid var(--border);border-radius:10px;font-size:15px;
-    background:#fff;font-family:inherit}
-  .field input:focus,.field textarea:focus{outline:none;border-color:var(--line)}
-  .stepper{display:flex;align-items:center;border:1px solid var(--border);border-radius:10px;overflow:hidden;width:150px}
-  .stepper button{width:44px;height:46px;border:none;background:#f0f2f5;font-size:20px;cursor:pointer;color:#444}
-  .stepper input{border:none;text-align:center;width:60px;border-radius:0;font-weight:700}
+  /* ---------- 出店情報 ---------- */
+  #events{background:#fff;}
+  .ev-list{max-width:680px;margin:0 auto;}
+  .ev-card{
+    display:flex;gap:18px;align-items:center;background:var(--cream);
+    border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;
+    margin-bottom:16px;box-shadow:var(--shadow);
+  }
+  .ev-date{
+    flex-shrink:0;width:74px;text-align:center;background:#fff;border-radius:16px;
+    padding:10px 0;color:var(--pink-deep);border:1px solid var(--border);
+  }
+  .ev-date .m{font-size:12px;font-weight:700;}
+  .ev-date .d{font-size:26px;font-weight:900;line-height:1.1;}
+  .ev-date .w{font-size:11px;color:var(--sub);}
+  .ev-body h3{margin:0 0 2px;font-size:16px;font-weight:700;}
+  .ev-body p{margin:0;font-size:13px;color:var(--sub);}
+  .ev-tag{display:inline-block;font-size:11px;font-weight:700;margin-top:6px;
+    padding:2px 10px;border-radius:14px;background:var(--pink-pale);color:var(--pink-deep);}
+  .ev-empty{text-align:center;color:var(--sub);font-size:14px;padding:30px 0;}
+  .ev-note{text-align:center;font-size:13px;color:var(--sub);margin-top:22px;}
 
-  /* 確認 */
-  .summary{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
-  .summary .row{display:flex;padding:13px 15px;border-bottom:1px solid var(--border);font-size:14px}
-  .summary .row:last-child{border-bottom:none}
-  .summary .row .k{width:92px;color:var(--sub);flex-shrink:0}
-  .summary .row .v{font-weight:600}
-  .summary .row.total .v{color:var(--accent);font-size:17px}
+  /* ---------- ワークショップ ---------- */
+  #workshop{background:linear-gradient(180deg,#f2f8f4,#fff);}
+  .ws-wrap{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center;}
+  @media(max-width:760px){.ws-wrap{grid-template-columns:1fr;}}
+  .ws-visual{
+    border-radius:var(--radius);min-height:240px;position:relative;overflow:hidden;
+    background:linear-gradient(135deg,#fde7ee 0%,#e8f5ee 55%,#ece7f7 100%);
+    display:flex;align-items:center;justify-content:center;font-size:72px;
+    box-shadow:var(--shadow);
+  }
+  .ws-visual::after{content:"";position:absolute;inset:14px;border-radius:16px;
+    border:2px dashed rgba(224,121,143,.35);pointer-events:none;}
+  .ws-text h3{font-size:20px;font-weight:900;margin:0 0 12px;}
+  .ws-text p{font-size:14px;color:var(--sub);margin:0 0 10px;}
+  .ws-points{list-style:none;padding:0;margin:16px 0 24px;}
+  .ws-points li{
+    font-size:14px;padding:7px 0 7px 30px;position:relative;font-weight:500;
+  }
+  .ws-points li::before{
+    content:"✿";position:absolute;left:4px;color:var(--pink);font-size:15px;
+  }
+  .ws-btns{display:flex;gap:12px;flex-wrap:wrap;}
 
-  /* 完了 */
-  .done{text-align:center;padding:40px 20px}
-  .done .circle{width:88px;height:88px;border-radius:50%;background:var(--line);color:#fff;font-size:46px;
-    display:flex;align-items:center;justify-content:center;margin:0 auto 20px;animation:pop .4s ease}
-  @keyframes pop{0%{transform:scale(.5);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1)}}
-  .done h2{font-size:20px;margin:0 0 8px}
-  .done p{color:var(--sub);font-size:14px;margin:0 0 6px}
-  .done .code{display:inline-block;background:#f0f7f2;color:var(--line-dark);font-weight:700;
-    padding:8px 18px;border-radius:10px;margin-top:14px;letter-spacing:.05em}
+  /* ---------- SNS ---------- */
+  #sns{background:var(--pink-pale);text-align:center;}
+  .sns-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:8px;}
 
-  /* フッターボタン */
-  .footbar{position:fixed;bottom:0;left:0;right:0;max-width:480px;margin:0 auto;padding:12px 16px calc(12px + env(safe-area-inset-bottom));
-    background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-top:1px solid var(--border);display:flex;gap:10px;z-index:30}
-  .btn{flex:1;padding:15px;border:none;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;transition:.15s}
-  .btn:active{transform:scale(.98)}
-  .btn.primary{background:var(--line);color:#fff}
-  .btn.primary:disabled{background:#cdd3da;color:#fff}
-  .btn.ghost{background:#f0f2f5;color:#444;flex:0 0 96px}
-  .selbar{font-size:13px;color:var(--sub);padding:0 2px 12px}
-  .selbar b{color:var(--text)}
+  /* ---------- フッター ---------- */
+  footer{background:#5c4a4f;color:#f5e9ec;text-align:center;padding:34px 20px 30px;font-size:13px;}
+  footer .f-logo{font-weight:900;font-size:17px;letter-spacing:.08em;margin-bottom:6px;}
+  footer a{color:#f7c9d4;text-decoration:none;margin:0 8px;}
+  footer .copy{opacity:.65;margin-top:14px;font-size:11px;}
 </style>
 </head>
 <body>
+
 <header>
-  <span class="logo">🌸</span>
-  <div>
-    <h1>ハナミミストア</h1>
-    <div class="sub">ワークショップご予約</div>
+  <div class="hd-inner">
+    <a class="hd-logo" href="#top">
+      <span class="mark">🌸</span>
+      <span class="name">ハナミミストア</span>
+    </a>
+    <nav>
+      <a href="#works">作品紹介</a>
+      <a href="#shop">ネット販売</a>
+      <a href="#events">出店情報</a>
+      <a href="#workshop">ワークショップ</a>
+    </nav>
   </div>
 </header>
 
-<div class="steps" id="steps">
-  <div class="st" data-step="0"><div class="dot">1</div>日程</div>
-  <div class="st" data-step="1"><div class="dot">2</div>内容</div>
-  <div class="st" data-step="2"><div class="dot">3</div>お客様</div>
-  <div class="st" data-step="3"><div class="dot">4</div>確認</div>
+<!-- ヒーロー -->
+<div class="hero" id="top">
+  <div class="bubbles"><span></span><span></span><span></span><span></span></div>
+  <div class="hero-mark">🌸</div>
+  <h1>ハナミミストア</h1>
+  <div class="roman">HANAMIMI STORE</div>
+  <p class="copy">お花のきらめきをそのまま閉じ込めた、<br>
+  世界にひとつのレジンチャームをお届けするハンドメイドショップです。</p>
+  <div class="hero-btns">
+    <a class="btn pink" href="#shop">🛍 作品を購入する</a>
+    <a class="btn line" href="yoyaku.html">📅 ワークショップを予約</a>
+  </div>
 </div>
 
-<main>
-  <!-- STEP 1 日程 -->
-  <section class="screen" id="s0">
-    <h2 class="section"><span class="num">1</span>ご希望の日程を選ぶ</h2>
-    <p class="lead">開催日をお選びください。</p>
-    <div id="evList"></div>
-  </section>
-
-  <!-- STEP 2 内容(枠) -->
-  <section class="screen" id="s1">
-    <h2 class="section"><span class="num">2</span>ワークショップを選ぶ</h2>
-    <div class="selbar" id="evLabel"></div>
-    <div id="sesList"></div>
-  </section>
-
-  <!-- STEP 3 お客様情報 -->
-  <section class="screen" id="s2">
-    <h2 class="section"><span class="num">3</span>お客様情報</h2>
-    <div class="field">
-      <label>お名前<span class="req">必須</span></label>
-      <input id="fName" type="text" placeholder="例）花見 花子" />
+<!-- 作品紹介 -->
+<section id="works">
+  <div class="inner">
+    <div class="sec-head">
+      <div class="en">Works</div>
+      <h2>作品紹介</h2>
+      <div class="deco"></div>
+      <p>季節のお花や押し花をひとつひとつ丁寧にレジンに閉じ込めています。<br>同じものはふたつとない、一点ものの輝きをお楽しみください。</p>
     </div>
-    <div class="field">
-      <label>参加人数<span class="req">必須</span></label>
-      <div class="stepper">
-        <button type="button" onclick="chgCount(-1)">−</button>
-        <input id="fCount" type="text" value="1" readonly />
-        <button type="button" onclick="chgCount(1)">＋</button>
+    <div class="works-grid" id="worksGrid"></div>
+    <div class="works-note">
+      <p style="color:var(--sub);font-size:14px;margin:0 0 14px;">最新の作品写真はInstagramで随時ご紹介しています📷</p>
+      <a class="btn insta" href="https://www.instagram.com/hanamimistore_8733/" target="_blank" rel="noopener">📷 Instagramで作品を見る</a>
+    </div>
+  </div>
+</section>
+
+<!-- ネット販売 -->
+<section id="shop">
+  <div class="inner">
+    <div class="sec-head">
+      <div class="en">Online Shop</div>
+      <h2>ネット販売</h2>
+      <div class="deco"></div>
+      <p>気になる作品はLINEまたはInstagramのDMからご注文いただけます。<br>おとりおき・オーダーメイドのご相談もお気軽にどうぞ。</p>
+    </div>
+    <div class="shop-grid" id="shopGrid"></div>
+
+    <div class="howto">
+      <h3>🛍 ご注文方法</h3>
+      <ol>
+        <li>ご希望の作品の「LINEで注文する」ボタンから公式LINEを友だち追加</li>
+        <li>トークで「<b>商品番号・作品名・個数</b>」をメッセージで送信</li>
+        <li>在庫確認後、お支払い方法と送料をご案内します</li>
+        <li>ご入金確認後、丁寧に梱包して発送いたします📦</li>
+      </ol>
+      <p class="note">※ InstagramのDMからも同じ流れでご注文いただけます。<br>※ 一点ものの作品はご注文のタイミングにより売り切れの場合がございます。ご了承ください。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 出店情報 -->
+<section id="events">
+  <div class="inner">
+    <div class="sec-head">
+      <div class="en">Events</div>
+      <h2>出店情報</h2>
+      <div class="deco"></div>
+      <p>マルシェ・ハンドメイドイベントへの出店予定です。<br>実際に手に取ってご覧いただけます。ぜひ遊びに来てください🌷</p>
+    </div>
+    <div class="ev-list" id="evList"></div>
+    <p class="ev-note">最新の出店情報は <a href="https://www.instagram.com/hanamimistore_8733/" target="_blank" rel="noopener">Instagram</a> でもお知らせしています。</p>
+  </div>
+</section>
+
+<!-- ワークショップ -->
+<section id="workshop">
+  <div class="inner">
+    <div class="sec-head">
+      <div class="en">Workshop</div>
+      <h2>ワークショップ</h2>
+      <div class="deco"></div>
+    </div>
+    <div class="ws-wrap">
+      <div class="ws-visual">🌼✨🔑</div>
+      <div class="ws-text">
+        <h3>じぶんだけのレジンチャームを作りませんか？</h3>
+        <p>お好きなお花やパーツを選んで、世界にひとつのチャームを作る体験ワークショップを開催しています。初めての方やお子さまも大歓迎です。</p>
+        <ul class="ws-points">
+          <li>道具・材料はすべてご用意。手ぶらでOK</li>
+          <li>所要時間 60〜90分／少人数制でゆったり</li>
+          <li>作った作品はその日にお持ち帰りいただけます</li>
+        </ul>
+        <div class="ws-btns">
+          <a class="btn line" href="yoyaku.html">📅 予約ページへすすむ</a>
+          <a class="btn ghost" href="https://line.me/R/ti/p/%40432hznbp" target="_blank" rel="noopener">💬 LINEで相談・予約</a>
+        </div>
       </div>
     </div>
-    <div class="field">
-      <label>電話番号<span class="req">必須</span></label>
-      <input id="fTel" type="tel" placeholder="09012345678" />
-    </div>
-    <div class="field">
-      <label>ご要望・ご質問（任意）</label>
-      <textarea id="fNote" rows="3" placeholder="アレルギー、お子様連れ など"></textarea>
-    </div>
-  </section>
+  </div>
+</section>
 
-  <!-- STEP 4 確認 -->
-  <section class="screen" id="s3">
-    <h2 class="section"><span class="num">4</span>ご予約内容の確認</h2>
-    <div class="summary" id="summary"></div>
-  </section>
-
-  <!-- 完了 -->
-  <section class="screen" id="s4">
-    <div class="done">
-      <div class="circle">✓</div>
-      <h2>ご予約完了しました</h2>
-      <p>確認メッセージをLINEでお送りしました。</p>
-      <p>当日お会いできるのを楽しみにしております🌸</p>
-      <div class="code" id="resCode"></div>
+<!-- SNS -->
+<section id="sns">
+  <div class="inner">
+    <div class="sec-head" style="margin-bottom:20px;">
+      <div class="en">Follow us</div>
+      <h2>最新情報はSNSで</h2>
+      <div class="deco"></div>
+      <p>新作のお知らせ・出店情報・ワークショップの募集はInstagramと公式LINEで配信しています。</p>
     </div>
-  </section>
-</main>
+    <div class="sns-btns">
+      <a class="btn insta" href="https://www.instagram.com/hanamimistore_8733/" target="_blank" rel="noopener">📷 Instagramをフォロー</a>
+      <a class="btn line" href="https://line.me/R/ti/p/%40432hznbp" target="_blank" rel="noopener">💬 LINEで友だち追加</a>
+    </div>
+  </div>
+</section>
 
-<div class="footbar" id="footbar">
-  <button class="btn ghost" id="backBtn" onclick="go(-1)">戻る</button>
-  <button class="btn primary" id="nextBtn" onclick="go(1)">次へ</button>
-</div>
+<footer>
+  <div class="f-logo">🌸 ハナミミストア</div>
+  <div>
+    <a href="#works">作品紹介</a>・
+    <a href="#shop">ネット販売</a>・
+    <a href="#events">出店情報</a>・
+    <a href="yoyaku.html">ワークショップ予約</a>
+  </div>
+  <div style="margin-top:10px;">
+    <a href="https://www.instagram.com/hanamimistore_8733/" target="_blank" rel="noopener">Instagram</a>｜
+    <a href="https://line.me/R/ti/p/%40432hznbp" target="_blank" rel="noopener">公式LINE</a>
+  </div>
+  <div class="copy">© Hanamimi Store</div>
+</footer>
 
 <script>
 /* ============================================================
-   ハナミミストア LINE予約アプリ（日程から選ぶ動線）
-   ── データはこの上部だけ書き換えれば運用できます ──
+   ハナミミストア ホームページ
+   ── 下のデータを書き換えるだけで内容を更新できます ──
    ============================================================ */
 
-// ▼ ワークショップの内容（料金・所要時間） ここを編集
-const WORKSHOPS = {
-  herbarium: { emoji:'🌿', name:'ハーバリウム作り',     duration:'約90分',  price:3500 },
-  flower:    { emoji:'💐', name:'フラワーアレンジ',     duration:'約120分', price:4800 },
-  candle:    { emoji:'🕯️', name:'ボタニカルキャンドル', duration:'約90分',  price:3800 },
-  wreath:    { emoji:'🎍', name:'季節のリース作り',     duration:'約120分', price:5200 },
-};
-
-// ▼ 開催日程（次回の開催日と、その日の枠） ここを編集
-//   date: 'YYYY-MM-DD' / sessions: その日に開催するワークショップと時間・定員
-const EVENTS = [
-  { date:'2026-08-02', sessions:[
-    { id:'0802a', ws:'herbarium', time:'10:30', capacity:6 },
-    { id:'0802b', ws:'flower',    time:'13:30', capacity:6 },
-  ]},
-  { date:'2026-08-23', sessions:[
-    { id:'0823a', ws:'candle',    time:'10:30', capacity:6 },
-    { id:'0823b', ws:'wreath',    time:'13:30', capacity:4 },
-  ]},
+// ▼ 作品紹介（ギャラリー）: 写真を使う場合は img:'images/xxx.jpg' を追加
+const WORKS = [
+  { emoji:'🌸', bg:'linear-gradient(135deg,#fde7ee,#fbd0dd)', name:'桜の押し花チャーム',   desc:'春限定。本物の桜の押し花を閉じ込めました。' },
+  { emoji:'💠', bg:'linear-gradient(135deg,#e3f0fb,#d4e6f7)', name:'あじさいキーホルダー', desc:'雨の日が楽しみになる、透明感たっぷりの一点。' },
+  { emoji:'🌼', bg:'linear-gradient(135deg,#fdf6dd,#faeec2)', name:'ミモザのイヤリング',   desc:'ゆらゆら揺れる小さなお花。イヤリング／ピアス対応。' },
+  { emoji:'🍀', bg:'linear-gradient(135deg,#e6f5ec,#d2ecdd)', name:'四つ葉のお守りチャーム', desc:'本物の四つ葉のクローバー入り。プレゼントに人気。' },
+  { emoji:'🌙', bg:'linear-gradient(135deg,#ece7f7,#ded5f0)', name:'夜空のヘアゴム',       desc:'ラメと星パーツをとじこめた、きらめく夜空シリーズ。' },
+  { emoji:'🐚', bg:'linear-gradient(135deg,#e0f4f4,#cdeaea)', name:'うみのかけらストラップ', desc:'貝がらとブルーのグラデーションで海を表現。' },
 ];
 
-// ▼ 予約済み席数(デモ用) : 実運用ではGAS/サーバーから取得
-//   キー = セッションid, 値 = 予約済み人数
-const bookedDemo = { '0802b': 4 };   // 例）8/2 フラワーアレンジは残2
+// ▼ ネット販売の商品: soldout:true で売り切れ表示
+const ITEMS = [
+  { no:'No.001', emoji:'🌸', bg:'linear-gradient(135deg,#fde7ee,#fbd0dd)', name:'桜の押し花チャーム',     desc:'バッグやポーチに。ゴールド金具付き。', price:1200 },
+  { no:'No.002', emoji:'💠', bg:'linear-gradient(135deg,#e3f0fb,#d4e6f7)', name:'あじさいキーホルダー',   desc:'ブルー系・パープル系からお選びいただけます。', price:1400 },
+  { no:'No.003', emoji:'🌼', bg:'linear-gradient(135deg,#fdf6dd,#faeec2)', name:'ミモザのイヤリング',     desc:'金属アレルギー対応の樹脂ピアスに変更可能。', price:1800 },
+  { no:'No.004', emoji:'🍀', bg:'linear-gradient(135deg,#e6f5ec,#d2ecdd)', name:'四つ葉のお守りチャーム', desc:'ラッピング無料。ちょっとした贈り物に。', price:1000 },
+  { no:'No.005', emoji:'🌙', bg:'linear-gradient(135deg,#ece7f7,#ded5f0)', name:'夜空のヘアゴム',         desc:'お子さま用サイズもございます。', price:900 },
+  { no:'No.006', emoji:'🐚', bg:'linear-gradient(135deg,#e0f4f4,#cdeaea)', name:'うみのかけらストラップ', desc:'夏の人気シリーズ。数量限定。', price:1300, soldout:true },
+];
+
+// ▼ 出店情報: 終了したものは削除するだけでOK
+const EVENTS = [
+  { date:'2026-07-20', name:'○○ハンドメイドマルシェ', place:'○○公園 特設会場 10:00〜16:00', tag:'ワークショップ同時開催' },
+  { date:'2026-08-02', name:'サマーフェスタ○○',       place:'○○ショッピングモール 1Fイベントスペース', tag:'新作おひろめ' },
+];
+
+// ▼ リンク
+const LINE_URL  = 'https://line.me/R/ti/p/%40432hznbp';
 
 /* ============================================================ */
-const state = { step:0, ev:null, ses:null, count:1 };
+function yen(n){ return '¥' + n.toLocaleString(); }
+function esc(s){ return (s||'').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 
-const screens = [...document.querySelectorAll('.screen')];
-const stepEls = [...document.querySelectorAll('.steps .st')];
+/* 作品紹介 */
+document.getElementById('worksGrid').innerHTML = WORKS.map(w => `
+  <div class="work">
+    <div class="work-visual" style="background:${w.bg}">${w.img ? `<img src="${w.img}" alt="${esc(w.name)}" style="width:100%;height:100%;object-fit:cover;">` : w.emoji}</div>
+    <div class="work-body">
+      <h3>${esc(w.name)}</h3>
+      <p>${esc(w.desc)}</p>
+    </div>
+  </div>`).join('');
 
-function jpDate(str){const d=new Date(str+'T00:00:00');const w=['日','月','火','水','木','金','土'];return `${d.getMonth()+1}月${d.getDate()}日(${w[d.getDay()]})`;}
-function dayClass(str){const g=new Date(str+'T00:00:00').getDay();return g===0?'sun':g===6?'sat':'';}
-function yen(n){return '¥'+n.toLocaleString();}
-function seatsLeft(s){return s.capacity-(bookedDemo[s.id]||0);}
+/* ネット販売 */
+document.getElementById('shopGrid').innerHTML = ITEMS.map(it => `
+  <div class="item ${it.soldout ? 'soldout-item' : ''}">
+    <div class="item-visual" style="background:${it.bg}">${it.img ? `<img src="${it.img}" alt="${esc(it.name)}" style="width:100%;height:100%;object-fit:cover;">` : it.emoji}</div>
+    <div class="item-body">
+      <div class="item-no">${esc(it.no)}</div>
+      <h3>${esc(it.name)}</h3>
+      <p class="desc">${esc(it.desc)}</p>
+      <div class="item-foot">
+        <div class="price">${yen(it.price)}<small>（税込）</small></div>
+        <div class="stock ${it.soldout ? 'soldout' : ''}">${it.soldout ? 'SOLD OUT' : '販売中'}</div>
+      </div>
+      <a class="btn line sm" href="${LINE_URL}" target="_blank" rel="noopener">${it.soldout ? '売り切れました' : '💬 LINEで注文する'}</a>
+    </div>
+  </div>`).join('');
 
-/* ---------- STEP1 日程カード ---------- */
-function renderEvents(){
-  document.getElementById('evList').innerHTML = EVENTS.map((ev,i)=>{
-    const d=new Date(ev.date+'T00:00:00');
-    const w=['日','月','火','水','木','金','土'][d.getDay()];
-    const list=ev.sessions.map(s=>`${WORKSHOPS[s.ws].emoji} ${WORKSHOPS[s.ws].name} ${s.time}`).join('<br>');
-    const left=ev.sessions.reduce((a,s)=>a+Math.max(0,seatsLeft(s)),0);
-    const seat = left<=0 ? `<span class="ev-seat full">満席</span>`
-               : left<=3 ? `<span class="ev-seat few">残りわずか</span>`
-               : `<span class="ev-seat">空きあり</span>`;
-    return `<div class="ev-card" onclick="pickEvent(${i})">
-        <div class="ev-date ${dayClass(ev.date)}">
-          <div class="m">${d.getMonth()+1}月</div>
-          <div class="d">${d.getDate()}</div>
-          <div class="w">(${w})</div>
-        </div>
-        <div class="ev-body">
-          <div class="ev-title">${ev.sessions.length}つのワークショップ</div>
-          <div class="ev-list">${list}</div>
-          ${seat}
-        </div>
-        <span class="ev-arrow">›</span>
-      </div>`;
-  }).join('');
-}
-function pickEvent(i){ state.ev=i; state.ses=null; show(1); }
-
-/* ---------- STEP2 セッション(枠)カード ---------- */
-function renderSessions(){
-  const ev=EVENTS[state.ev];
-  document.getElementById('evLabel').innerHTML = `📅 <b>${jpDate(ev.date)}</b> の開催内容`;
-  document.getElementById('sesList').innerHTML = ev.sessions.map(s=>{
-    const w=WORKSHOPS[s.ws];
-    const left=seatsLeft(s);
-    const full=left<=0;
-    const seatCls = full?'full':left<=3?'few':'';
-    const seatTxt = full?'満席':`残り ${left} 席`;
-    return `<div class="ses-card ${state.ses===s.id?'sel':''} ${full?'full':''}" ${full?'':`onclick="pickSession('${s.id}')"`}>
-        <div class="ses-emoji">${w.emoji}</div>
-        <div class="ses-body">
-          <div class="ses-name">${w.name}</div>
-          <div class="ses-meta">⏱ ${w.duration} ・ ${yen(w.price)}</div>
-        </div>
-        <div class="ses-right">
-          <div class="ses-time">${s.time}〜</div>
-          <div class="ses-seat ${seatCls}">${seatTxt}</div>
-        </div>
-        <div class="ses-check">✓</div>
-      </div>`;
-  }).join('');
-}
-function pickSession(id){ state.ses=id; renderSessions(); updateFoot(); }
-
-/* ---------- 現在の選択を取得 ---------- */
-function current(){
-  const ev=EVENTS[state.ev];
-  const ses=ev.sessions.find(s=>s.id===state.ses);
-  return { ev, ses, ws:WORKSHOPS[ses.ws] };
-}
-
-/* ---------- STEP3 人数 ---------- */
-function chgCount(n){
-  state.count=Math.max(1,Math.min(8,state.count+n));
-  document.getElementById('fCount').value=state.count;
-}
-
-/* ---------- STEP4 確認 ---------- */
-function renderSummary(){
-  const {ev,ses,ws}=current();
-  const total=ws.price*state.count;
-  const note=document.getElementById('fNote').value.trim();
-  document.getElementById('summary').innerHTML=`
-    <div class="row"><div class="k">日程</div><div class="v">${jpDate(ev.date)} ${ses.time}〜</div></div>
-    <div class="row"><div class="k">教室</div><div class="v">${ws.emoji} ${ws.name}</div></div>
-    <div class="row"><div class="k">お名前</div><div class="v">${esc(document.getElementById('fName').value)} 様</div></div>
-    <div class="row"><div class="k">人数</div><div class="v">${state.count} 名</div></div>
-    <div class="row"><div class="k">電話番号</div><div class="v">${esc(document.getElementById('fTel').value)}</div></div>
-    ${note?`<div class="row"><div class="k">ご要望</div><div class="v">${esc(note)}</div></div>`:''}
-    <div class="row total"><div class="k">お支払い</div><div class="v">${yen(total)}（${yen(ws.price)}×${state.count}）</div></div>`;
-}
-function esc(s){return (s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
-
-/* ---------- 画面遷移制御 ---------- */
-function show(step){
-  state.step=step;
-  screens.forEach((s,i)=>s.classList.toggle('active',i===step));
-  stepEls.forEach((el,i)=>{
-    el.classList.toggle('active',i===step);
-    el.classList.toggle('done',i<step);
-  });
-  document.getElementById('steps').style.display = step>=4?'none':'flex';
-  window.scrollTo(0,0);
-  if(step===1) renderSessions();
-  if(step===3) renderSummary();
-  updateFoot();
-}
-
-function canProceed(){
-  switch(state.step){
-    case 0: return state.ev!==null;
-    case 1: return !!state.ses;
-    case 2: return document.getElementById('fName').value.trim() && /\d{9,}/.test(document.getElementById('fTel').value.replace(/[^\d]/g,''));
-    default: return true;
-  }
-}
-function updateFoot(){
-  const back=document.getElementById('backBtn');
-  const next=document.getElementById('nextBtn');
-  const foot=document.getElementById('footbar');
-  if(state.step>=4){ foot.style.display='none'; return; }
-  foot.style.display='flex';
-  back.style.visibility = state.step===0?'hidden':'visible';
-  next.disabled=!canProceed();
-  next.textContent = state.step===3 ? 'この内容で予約する' : '次へ';
-}
-function go(dir){
-  if(dir>0){
-    if(!canProceed()) return;
-    if(state.step===3){ submit(); return; }
-    show(state.step+1);
-  }else{
-    show(Math.max(0,state.step-1));
-  }
-}
-
-/* ---------- 予約送信 ---------- */
-async function submit(){
-  const {ev,ses,ws}=current();
-  const payload={
-    workshop:ws.name, workshopId:ses.ws, sessionId:ses.id, price:ws.price,
-    date:ev.date, time:ses.time, count:state.count,
-    total:ws.price*state.count,
-    name:document.getElementById('fName').value.trim(),
-    tel:document.getElementById('fTel').value.trim(),
-    note:document.getElementById('fNote').value.trim(),
-    lineUserId: (window.liffProfile&&liffProfile.userId)||null,
-    createdAt:new Date().toISOString(),
-  };
-
-  const btn=document.getElementById('nextBtn');
-  btn.disabled=true; btn.textContent='送信中…';
-
-  try{
-    // ▼ 本番: GAS/サーバーのURLを設定すると予約が保存＆LINE配信されます
-    const API_URL = window.RESERVE_API_URL || '';
-    if(API_URL){
-      await fetch(API_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
-    }else{
-      // デモ: ローカル保存
-      const all=JSON.parse(localStorage.getItem('hanamimi_res')||'[]');
-      all.push(payload); localStorage.setItem('hanamimi_res',JSON.stringify(all));
-      await new Promise(r=>setTimeout(r,600));
-    }
-    // LINEアプリ内(LIFF)なら確認メッセージを送ってトークに戻す
-    if(window.liff && liff.isInClient && liff.isInClient()){
-      try{
-        await liff.sendMessages([{type:'text',text:
-          `【ご予約ありがとうございます】\n${payload.workshop}\n${jpDate(payload.date)} ${payload.time}〜\n${payload.name}様 ${payload.count}名\n合計 ${yen(payload.total)}`}]);
-      }catch(e){}
-    }
-    document.getElementById('resCode').textContent='予約番号：'+genCode();
-    show(4);
-  }catch(err){
-    alert('送信に失敗しました。通信環境をご確認のうえ、もう一度お試しください。');
-    btn.disabled=false; btn.textContent='この内容で予約する';
-  }
-}
-function genCode(){return 'HM'+Date.now().toString(36).toUpperCase().slice(-6);}
-
-/* ---------- LIFF初期化（LINE内で開いたとき） ---------- */
-async function initLiff(){
-  // ▼ LINE Developersで発行したLIFF IDを入れてください
-  const LIFF_ID = window.LIFF_ID || '';
-  if(!LIFF_ID || !window.liff) return;   // ブラウザ単体でも動くようにフォールバック
-  try{
-    await liff.init({liffId:LIFF_ID});
-    if(liff.isLoggedIn()){
-      window.liffProfile = await liff.getProfile();
-      const n=document.getElementById('fName');
-      if(!n.value) n.value=liffProfile.displayName||'';
-    }
-  }catch(e){ console.warn('LIFF init skipped',e); }
-}
-
-/* ---------- 起動 ---------- */
-renderEvents();
-show(0);
-initLiff();
+/* 出店情報 */
+const w = ['日','月','火','水','木','金','土'];
+const evHtml = EVENTS.map(ev => {
+  const d = new Date(ev.date + 'T00:00:00');
+  return `
+  <div class="ev-card">
+    <div class="ev-date">
+      <div class="m">${d.getMonth()+1}月</div>
+      <div class="d">${d.getDate()}</div>
+      <div class="w">(${w[d.getDay()]})</div>
+    </div>
+    <div class="ev-body">
+      <h3>${esc(ev.name)}</h3>
+      <p>📍 ${esc(ev.place)}</p>
+      ${ev.tag ? `<span class="ev-tag">${esc(ev.tag)}</span>` : ''}
+    </div>
+  </div>`;
+}).join('');
+document.getElementById('evList').innerHTML = evHtml || '<div class="ev-empty">ただいま出店予定を調整中です。決まり次第お知らせします🌸</div>';
 </script>
 </body>
 </html>
